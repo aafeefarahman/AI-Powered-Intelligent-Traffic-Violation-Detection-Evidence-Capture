@@ -44,8 +44,3 @@ An AI-powered traffic monitoring system that uses Computer Vision to detect comm
 - Enhanced number plate recognition.
 - Advanced incident analytics and reporting.
 - Integration with traffic management dashboards.
-
-
-**AI-Powered Intelligent Traffic Violation Detection & Evidence Capture**
-
-*Making traffic monitoring smarter through AI and Computer Vision.*
