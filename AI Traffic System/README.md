@@ -1,3 +1,5 @@
+<img width="1248" height="259" alt="image" src="https://github.com/user-attachments/assets/bff2b276-23d6-4991-98ce-1c3a668e63e5" />
+
 # AI-Powered Intelligent Traffic Violation Detection & Evidence Capture
 
 An AI-powered traffic monitoring system that uses Computer Vision to detect common traffic violations and capture visual evidence for human verification.
