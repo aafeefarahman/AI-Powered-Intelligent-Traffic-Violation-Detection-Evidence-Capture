@@ -1,0 +1,4 @@
+source_video,camera_id,violation_type,video_timestamp_sec,registration_number,vehicle_notes
+clip4.mp4,CAM_01,No Helmet,8.0,Not Recognized,Example bare-headed scooter rider
+clip4.mp4,CAM_01,Triple Riding,2.5,Not Recognized,Example 3-rider motorcycle
+clip2.mp4,CAM_01,No Helmet,6.0,TS09PA6672,Example pillion without helmet

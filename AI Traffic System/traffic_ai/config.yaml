@@ -1,0 +1,116 @@
+project:
+  name: "AI Traffic Violation Detection & Evidence Capture"
+  default_camera_id: "CAM_01"
+  default_camera_name: "Main Junction Camera"
+  default_camera_location: "Junction 01"
+  # Configurable wall-clock start time for uploaded video (ISO-8601)
+  default_video_start_time: "2026-11-28T09:00:00"
+
+models:
+  cache_dir: "models"
+  device: "auto"  # "auto" detects CUDA GPU and falls back to CPU
+  vehicle:
+    weights: "yolo11s.pt"
+    conf_threshold: 0.35
+    iou_threshold: 0.45
+    imgsz: 960
+    target_classes:
+      - "person"
+      - "bicycle"
+      - "car"
+      - "motorcycle"
+      - "bus"
+      - "truck"
+  helmet:
+    repo_id: "nnsohamnn/helmet-detection-yolo11"
+    filename: "yolov11s(80 epochs).pt"
+    conf_threshold: 0.35
+    head_top_ratio: 0.45  # upper fraction of rider box used for head crop
+    crop_padding_ratio: 0.15
+    min_crop_size_px: 24  # skip tiny crops below this width/height instead of classifying
+  plate:
+    repo_id: "Koushim/yolov8-license-plate-detection"
+    filename: "plate_detector.pt"
+    conf_threshold: 0.30
+    crop_padding_ratio: 0.10
+
+tracking:
+  tracker_config: "bytetrack.yaml"
+  # On CPU default to resizing long side to 960 and stride 3; on GPU stride 1
+  resize_long_side_cpu: 960
+  resize_long_side_gpu: 0  # 0 = keep native resolution
+  frame_stride_cpu: 3
+  frame_stride_gpu: 1
+  frame_stride: 3
+  id_prefixes:
+    person: "PER"
+    bicycle: "BIC"
+    motorcycle: "BIKE"
+    car: "CAR"
+    bus: "BUS"
+    truck: "TRK"
+
+rider_association:
+  # Minimum intersection area / person area (0.10 retains partially leg-occluded side-view riders)
+  min_iop_threshold: 0.10
+  # Expand motorcycle bounding box to check if person's bottom-center sits inside
+  bike_expand_x: 0.25
+  bike_expand_y_top: 0.45
+  bike_expand_y_bottom: 0.15
+  # Person's box must sit above the motorcycle's lower region (normalized y within bike box)
+  max_person_top_ratio: 0.65
+  max_person_center_y_ratio: 0.85
+  # Temporal smoothing window for rider count (seconds -> converted to processed frames)
+  rider_count_window_seconds: 0.8
+  min_rider_count_window_frames: 5
+
+violations:
+  # Temporal validation: condition holds in at least N of last M processed frames (default 5 of 8)
+  # Derived from seconds using fps and stride, with min bounds matching 5-of-8 baseline
+  temporal_window_seconds: 0.8
+  temporal_n: 5
+  temporal_m: 8
+  min_avg_confidence: 0.40
+  # Deduplication: per-(track_id, violation_type) cooldown + spatial overlap suppression for ID switches
+  cooldown_seconds: 15.0
+  spatial_dedupe_iou_threshold: 0.35
+  triple_riding_threshold: 2  # smoothed rider count > 2 triggers Triple Riding
+
+ocr:
+  languages: ["en"]
+  min_confidence: 0.45
+  upscale_factor: 2.5
+  indian_plate_regex: "^[A-Z]{2}\\d{1,2}[A-Z]{0,3}\\d{4}$"
+  bh_plate_regex: "^\\d{2}BH\\d{4}[A-Z]{1,2}$"
+  use_plate_recognizer_fallback: false
+  max_api_calls_per_track: 2  # Rule 6: cap cloud API calls per tracked vehicle, cached per track
+  api_timeout_seconds: 8.0
+
+evidence:
+  clip_before_seconds: 3.0
+  clip_after_seconds: 3.0
+  max_buffer_seconds: 10.0
+  save_original_frame: true
+  save_annotated_image: true
+  save_plate_crop: true
+  save_video_clip: true
+
+privacy:
+  retention_days: 30
+
+paths:
+  uploads_dir: "data/uploads"
+  evidence_images_dir: "data/evidence/images"
+  evidence_clips_dir: "data/evidence/clips"
+  evidence_plates_dir: "data/evidence/plates"
+  evidence_records_dir: "data/evidence/records"
+  annotated_outputs_dir: "data/outputs/annotated"
+  reports_dir: "reports"
+
+# Optional Phase 9 analytics (disabled until all mandatory phases pass)
+advanced_rules:
+  enabled: false
+  stop_line_y_ratio: 0.72
+  red_light_active: false
+  expected_direction_vector: [0, 1]
+  wrong_side_cos_threshold: -0.5

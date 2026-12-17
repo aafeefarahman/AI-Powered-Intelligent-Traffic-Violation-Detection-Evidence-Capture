@@ -1,0 +1,26 @@
+# Core ML / CV
+ultralytics>=8.3.0
+lap>=0.5.12
+huggingface_hub>=0.25.0
+torch>=2.0.0
+torchvision>=0.15.0
+opencv-python>=4.9.0
+easyocr>=1.7.1
+numpy>=1.26.0
+pillow>=10.0.0
+scipy>=1.11.0
+imageio-ffmpeg>=0.5.1
+
+# Database & Config
+sqlalchemy>=2.0.0
+pyyaml>=6.0.1
+python-dotenv>=1.0.0
+
+# Dashboard & Evaluation
+streamlit>=1.36.0
+plotly>=5.20.0
+pandas>=2.2.0
+requests>=2.31.0
+
+# Testing
+pytest>=8.0.0

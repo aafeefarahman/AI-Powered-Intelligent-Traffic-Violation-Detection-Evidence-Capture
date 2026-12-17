@@ -1,0 +1,25 @@
+# Secrets & local config
+.env
+
+# Python / venv
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local data, outputs, database, downloaded model weights
+data/uploads/*
+data/evidence/images/*
+data/evidence/clips/*
+data/evidence/plates/*
+data/evidence/records/*
+data/outputs/annotated/*
+!*.gitkeep
+*.db
+*.sqlite
+*.sqlite3
+models/*.pt
+models/*.onnx
+models/*.engine
+runs/

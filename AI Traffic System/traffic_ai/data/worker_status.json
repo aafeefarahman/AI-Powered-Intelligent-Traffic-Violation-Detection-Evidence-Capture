@@ -1,0 +1,12 @@
+{
+  "state": "completed",
+  "video": "clip3.mp4",
+  "current_frame": 184,
+  "total_frames": 184,
+  "fps": 0.44,
+  "events_found": 0,
+  "message": "Completed: 0 event(s) logged in 141.8s",
+  "annotated_video_path": "C:\\Users\\aafee\\OneDrive\\Desktop\\AI Traffic System\\traffic_ai\\data\\outputs\\annotated\\clip3_RUN_20261128_152629_h264.mp4",
+  "error": null,
+  "updated_at": "2026-11-28T15:28:51.604461"
+}
