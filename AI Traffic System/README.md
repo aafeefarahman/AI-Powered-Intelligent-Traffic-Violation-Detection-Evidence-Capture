@@ -37,7 +37,7 @@ An AI-powered traffic monitoring system that uses Computer Vision to detect comm
 - Number Plate Recognition
 *The technology stack can be updated to reflect the exact libraries and frameworks used in the implementation.*
 
-## 🚀 Future Enhancements
+## Future Enhancements
 
 - Real-time traffic monitoring through CCTV cameras.
 - Improved detection accuracy under different lighting and weather conditions.
